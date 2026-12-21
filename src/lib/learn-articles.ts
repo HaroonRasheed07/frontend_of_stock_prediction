@@ -4152,7 +4152,7 @@ const articles: Record<string, LearnArticle> = {
     publishedAt: '2026-11-07',
     updatedAt: '2026-12-21',
     author: 'Haroon Rasheed',
-    readingTime: '13 min',
+    readingTime: '14 min',
     tags: ['Treasury yields', '10-year Treasury yield', 'interest rates and stocks', 'bond yields'],
     relatedTickers: [],
     relatedArticles: [
@@ -4214,8 +4214,8 @@ const articles: Record<string, LearnArticle> = {
           paragraphs: [
             'It is a widely followed reference for longer-term interest rates and can help frame borrowing costs, mortgage pricing, and discussions of stock valuation. Those rates do not mechanically set a company’s funding cost or equity discount rate; credit risk, market conditions, and the company’s own outlook also matter.',
             "But it is important to understand that the 10-year Treasury yield is not the same as the Federal Reserve's policy rate.",
-            'The Federal Open Market Committee sets a target range for the federal funds rate, an overnight interbank rate. Longer-term Treasury yields are set in the market and reflect expectations about future short-term rates, inflation compensation, and a term premium, among other influences. Fed policy affects these expectations but does not directly set the 10-year yield.',
-            'That is why the 10-year yield can move before, after, or without a change to the Fed’s target. The Federal Reserve explains its role in [open market operations](https://www.federalreserve.gov/monetarypolicy/openmarket.htm).',
+            'The Federal Open Market Committee sets a target range for the federal funds rate, the overnight rate at which depository institutions lend reserve balances to one another. The effective rate is market-determined, and the Fed uses policy tools to keep it within its target range. Longer-term Treasury yields are also market-determined and reflect expectations about future short-term rates, inflation compensation, and a term premium, among other influences. Fed policy affects these expectations but does not directly set the 10-year yield.',
+            'That is why the 10-year yield can move before, after, or without a change to the Fed’s target. The Federal Reserve publishes the [target federal funds rate range and history](https://www.federalreserve.gov/monetarypolicy/openmarket.htm).',
           ],
         },
         {
@@ -4355,8 +4355,11 @@ const articles: Record<string, LearnArticle> = {
         {
           heading: 'Why Falling Yields Do Not Always Mean Stocks Will Rise',
           content:
-            'Lower yields can make bonds less competitive with stocks and reduce borrowing costs. That can support equity valuations.',
+            'A decline in Treasury yields can affect bondholders, new bond buyers, borrowers, and stock valuations in different ways.',
           paragraphs: [
+            'When market yields fall, prices of existing fixed-rate bonds generally rise, all else equal. An existing holder may have an unrealized price gain; it becomes realized only if the bond is sold. The bond’s stated coupon does not change.',
+            'A person buying a Treasury at the new, higher market price generally receives a lower yield to maturity than a buyer could have locked in when yields were higher. In other words, income available on newly purchased bonds can fall even as the market value of existing fixed-rate bonds rises.',
+            'Lower Treasury rates may also feed through to some business and consumer borrowing costs, but not one-for-one: credit spreads, lender pricing, and the borrower’s risk matter. If expected earnings and risk are otherwise unchanged, lower yields and lower income from new bonds can make stocks look relatively more attractive to some investors.',
             'But yields may also fall because investors are worried about an economic slowdown.',
             'For example, if recession concerns increase, investors may move money into Treasury securities. Bond prices can rise, pushing yields lower, while stocks decline because investors expect weaker corporate earnings.',
             'This is why falling yields should not automatically be interpreted as a positive signal.',
@@ -4369,7 +4372,7 @@ const articles: Record<string, LearnArticle> = {
           paragraphs: [
             '**Technology and growth companies:** Their valuations may be sensitive to changes in discount rates because a large portion of expected value can depend on future earnings.',
             '**Real estate:** Property businesses often rely on borrowing. Higher financing costs can affect development, refinancing, and property demand.',
-            '**Utilities:** Some utility companies attract investors seeking relatively predictable income. Higher Treasury yields can make government bonds more competitive with dividend-paying shares.',
+            '**Utilities:** Some investors compare utility dividends with Treasury income, so higher yields can make government bonds more competitive and may pressure utility valuations; lower yields can reduce that relative-income pressure. Utilities also tend to need substantial financing for infrastructure, so borrowing and refinancing costs matter. The net effect depends on a company’s debt, investment plans, regulation, valuation, and earnings outlook—not just the direction of Treasury yields.',
             '**Banks and financial companies:** Interest rates can affect lending margins, deposit costs, loan demand, and the value of bond holdings. The effect depends on each institution\u2019s balance sheet and business model.',
             '**Consumer businesses:** Higher borrowing costs may affect consumer purchases, especially large items financed with loans. However, strong employment and income growth may offset some of that pressure.',
             'Sector-level observations should be treated as starting points for research, not as automatic trading rules.',
@@ -4412,7 +4415,7 @@ const articles: Record<string, LearnArticle> = {
             'Treasury yields matter because they connect inflation expectations, monetary policy, economic growth, borrowing costs, and stock valuations.',
           paragraphs: [
             'But they should never be treated as a single-direction market signal. Rising yields can reflect stronger growth or higher inflation concerns. Falling yields can reflect easing inflation or growing recession fears.',
-            'Investors who understand the reason behind the movement can place bond-market headlines in better context and make more informed decisions about individual companies.',
+            'A useful final check is to ask which maturities moved, what news caused the move, and whether it changes a company’s expected cash flows, borrowing costs, or valuation. If those links are unclear, a yield move by itself is not a reliable signal for how that stock should perform.',
           ],
         },
       ],
