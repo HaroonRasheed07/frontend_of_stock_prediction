@@ -4145,22 +4145,22 @@ const articles: Record<string, LearnArticle> = {
   },
   'how-treasury-yields-affect-stock-market': {
     slug: 'how-treasury-yields-affect-stock-market',
-    title: 'How Treasury Yields Affect the Stock Market: A Complete Guide',
+    title: 'How Treasury Yields Affect Stocks: 10-Year Yields Explained',
     description:
-      'Discover how Treasury yields influence stock prices, growth stocks, company valuations, borrowing costs, and investor sentiment.',
+      'See what rising or falling U.S. Treasury yields can mean for stocks, why the 10-year rate matters, and how the cause and speed of a move shape its impact.',
     h1: 'How Treasury Yields Affect the Stock Market: A Guide for Investors',
     publishedAt: '2026-11-07',
-    updatedAt: '2026-11-07',
+    updatedAt: '2026-12-21',
     author: 'Haroon Rasheed',
-    readingTime: '9 min',
+    readingTime: '13 min',
     tags: ['Treasury yields', '10-year Treasury yield', 'interest rates and stocks', 'bond yields'],
     relatedTickers: [],
     relatedArticles: [
-      'what-is-a-stock-market-correction',
-      'are-ai-stocks-in-a-bubble',
-      'technical-vs-fundamental-analysis',
       'how-to-analyze-a-stock',
-      'what-is-stock-volatility',
+      'how-to-research-a-stock-before-buying',
+      'how-to-read-a-financial-statement-beginner',
+      'how-to-analyze-stock-risk',
+      'technical-vs-fundamental-analysis',
     ],
     relatedTools: [
       { href: '/markets/stock/watchlist', label: 'Watchlist' },
@@ -4174,21 +4174,27 @@ const articles: Record<string, LearnArticle> = {
         external: true,
       },
       {
-        href: 'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_',
+        href: 'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve',
         label: 'U.S. Department of the Treasury — Daily Treasury Rates',
         external: true,
       },
-      { href: 'https://www.investor.gov/', label: 'U.S. Securities and Exchange Commission — Investor.gov', external: true },
+      { href: 'https://www.federalreserve.gov/monetarypolicy/openmarket.htm', label: 'Federal Reserve — Open Market Operations and the Federal Funds Rate', external: true },
+      { href: 'https://fred.stlouisfed.org/series/DGS2', label: 'FRED — 2-Year Treasury Constant Maturity Rate', external: true },
+      { href: 'https://fred.stlouisfed.org/series/DGS10', label: 'FRED — 10-Year Treasury Constant Maturity Rate', external: true },
+      { href: 'https://fred.stlouisfed.org/series/DFII10', label: 'FRED — 10-Year Inflation-Indexed Treasury Rate', external: true },
+      { href: 'https://fred.stlouisfed.org/series/T10YIE', label: 'FRED — 10-Year Breakeven Inflation Rate', external: true },
+      { href: 'https://www.schwab.com/learn/story/how-interest-rates-affect-stock-market', label: 'Charles Schwab — How Interest Rates Affect the Stock Market', external: true },
+      { href: 'https://am.jpmorgan.com/us/en/asset-management/adv/insights/market-insights/guide-to-the-markets/', label: 'J.P. Morgan Asset Management — Guide to the Markets', external: true },
       { href: '/methodology', label: 'StockVantex — Analysis Methodology' },
+      { href: '/editorial-standards', label: 'StockVantex — Editorial Standards and Corrections' },
       { href: '/learn/how-to-analyze-a-stock', label: 'StockVantex — How to Analyze a Stock' },
     ],
     content: {
       intro:
-        'Investors often hear that rising Treasury yields are putting pressure on stocks. On another day, financial news may report that both bond yields and the stock market are moving higher. These headlines can seem contradictory, especially if you are still learning how the bond market works.',
+        'When Treasury yields rise, stocks can come under pressure because higher yields may lift the return investors require and reduce the present value of future earnings. But stocks do not always fall: if yields rise alongside stronger growth and profit expectations, share prices can rise too. The cause, speed, and surprise in a yield move matter.',
       introParagraphs: [
-        'The connection becomes easier to understand when you look at what Treasury yields represent. They influence borrowing costs, investor expectations, and the way financial markets value future earnings.',
-        'However, there is no simple rule that says rising yields always cause stocks to fall. The reason behind the movement is just as important as the movement itself.',
-        'In this guide, we explain what Treasury yields are, why the 10-year Treasury yield receives so much attention, and how investors can use interest-rate information as part of a wider [stock research process](/learn/how-to-analyze-a-stock).',
+        'A yield is the market-based return associated with a Treasury security’s price and cash flows. Yields move for several reasons, including changing inflation and growth expectations, expected Federal Reserve policy, and shifts in supply and demand.',
+        'This guide explains why the 10-year yield receives attention, how it differs from the 2-year yield and the Federal Reserve’s policy rate, and how to use yields as context—not as a standalone stock-market signal.',
       ],
       sections: [
         {
@@ -4197,9 +4203,8 @@ const articles: Record<string, LearnArticle> = {
             'The U.S. Treasury issues securities to borrow money from investors. These securities include Treasury bills, notes, and bonds, which have different maturities.',
           paragraphs: [
             'When investors buy a Treasury security, they are lending money to the U.S. government under the terms of that security.',
-            "A Treasury yield represents the return associated with the security's price and cash flows. Market prices change as investors buy and sell existing securities. When a bond's price falls, its yield generally rises; when its price increases, its yield generally falls.",
-            'This relationship is important because Treasury yields are not fixed simply because a bond has a stated interest payment.',
-            'The U.S. Department of the Treasury publishes [daily Treasury yield information](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_). Its par yield curve is derived from market quotations for recently auctioned Treasury securities. Investors can use this official data to follow yields across different maturities.',
+            'For a Treasury security with fixed cash flows, its yield reflects both those cash flows and the price paid. Existing bond prices and yields generally move in opposite directions: when the price falls, the yield rises, and vice versa. A quoted yield is not a guaranteed return if an investor sells before maturity.',
+            'The Treasury publishes daily par yield curve rates across maturities. These are curve estimates based on market quotations, not the coupon rates on one specific bond. Use the [official daily Treasury rates](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve) to compare maturities over time.',
           ],
         },
         {
@@ -4207,10 +4212,26 @@ const articles: Record<string, LearnArticle> = {
           content:
             'The 10-year Treasury yield is one of the most closely watched interest-rate indicators in financial markets.',
           paragraphs: [
-            'It provides a reference for longer-term borrowing costs and is often discussed when investors evaluate stock valuations. It can influence mortgage rates, corporate financing conditions, and the returns investors expect from different assets.',
+            'It is a widely followed reference for longer-term interest rates and can help frame borrowing costs, mortgage pricing, and discussions of stock valuation. Those rates do not mechanically set a company’s funding cost or equity discount rate; credit risk, market conditions, and the company’s own outlook also matter.',
             "But it is important to understand that the 10-year Treasury yield is not the same as the Federal Reserve's policy rate.",
-            'The Federal Reserve sets a target range for the federal funds rate, which influences very short-term borrowing costs. Longer-term Treasury yields are determined by market trading and reflect expectations about future interest rates, inflation, economic growth, and other factors.',
-            'That is why the 10-year yield can move even when the Federal Reserve has not announced a rate change.',
+            'The Federal Open Market Committee sets a target range for the federal funds rate, an overnight interbank rate. Longer-term Treasury yields are set in the market and reflect expectations about future short-term rates, inflation compensation, and a term premium, among other influences. Fed policy affects these expectations but does not directly set the 10-year yield.',
+            'That is why the 10-year yield can move before, after, or without a change to the Fed’s target. The Federal Reserve explains its role in [open market operations](https://www.federalreserve.gov/monetarypolicy/openmarket.htm).',
+          ],
+        },
+        {
+          heading: 'How the 2-Year and 10-Year Yields Differ',
+          content:
+            'Both are Treasury yields, but they represent different points on the yield curve and respond to different mixes of expectations.',
+          table: {
+            headers: ['Yield', 'What it often reflects most', 'How investors use it'],
+            rows: [
+              ['2-year Treasury', 'Expectations for short-term rates and monetary policy over the nearer term, plus other market influences.', 'Track shifts in near-term rate expectations; it is not a direct forecast of the Fed’s next decision.'],
+              ['10-year Treasury', 'Longer-run expectations for rates and inflation, together with a term premium and other supply-and-demand factors.', 'A broad reference for longer-term borrowing conditions and valuation discussions.'],
+            ],
+          },
+          paragraphs: [
+            'The difference between the two yields is part of the yield curve. If the 2-year yield rises relative to the 10-year, the curve may flatten; if the 10-year rises relative to the 2-year, it may steepen. Either shape can have more than one cause, so the curve is context rather than a stand-alone forecast for stocks or the economy.',
+            'For a current comparison, FRED publishes the [2-year](https://fred.stlouisfed.org/series/DGS2) and [10-year](https://fred.stlouisfed.org/series/DGS10) Treasury constant-maturity series.',
           ],
         },
         {
@@ -4250,8 +4271,16 @@ const articles: Record<string, LearnArticle> = {
               content:
                 'The supply of Treasury securities and the demand from investors can influence yields.',
               paragraphs: [
-                'When the government issues more debt, the market must absorb that additional supply. If investors require greater compensation to purchase the securities, yields may rise.',
-                'Global demand also matters because Treasury securities are held by a wide range of domestic and international investors.',
+                'All else equal, additional issuance may put upward pressure on yields if demand does not keep pace, but the effect depends on investor demand and what the market already expected. Global demand also matters because Treasury securities are held by a wide range of domestic and international investors.',
+              ],
+            },
+            {
+              heading: '5. Real yields and the term premium',
+              content:
+                'A nominal Treasury yield reflects more than expected inflation alone.',
+              paragraphs: [
+                'A useful, simplified way to think about a longer-term nominal yield is as a combination of expected real interest rates, inflation compensation, and a term premium—the extra return investors may require for holding a longer-maturity bond instead of rolling over shorter-term securities. These components are not directly observed as one exact, fixed breakdown.',
+                'For context, FRED provides a [10-year inflation-indexed Treasury yield](https://fred.stlouisfed.org/series/DFII10) and a [10-year breakeven inflation measure](https://fred.stlouisfed.org/series/T10YIE). Breakeven inflation is a market-based estimate and includes factors such as inflation risk and liquidity; it is not a pure forecast.',
               ],
             },
           ],
@@ -4265,6 +4294,7 @@ const articles: Record<string, LearnArticle> = {
             'A simplified present-value formula is:',
             'PV = FV / (1 + r)^n',
             'The formula shows that, when the discount rate rises, the present value of a future payment falls, assuming other factors remain unchanged.',
+            'Illustrative assumptions: a single $100 cash flow received in 10 years, discounted annually at 8%, has a present value of about $46.32. At a 9% discount rate, its present value is about $42.24. This shows the arithmetic effect of a one-percentage-point change in the assumed discount rate; it is not a stock-price forecast, and a Treasury yield does not translate one-for-one into a stock’s discount rate.',
             'This helps explain why higher interest rates can pressure stock valuations.',
             'If investors can earn a higher return from relatively lower-risk government securities, they may demand a greater expected return from stocks. That can make expensive shares less attractive.',
             'Here:',
@@ -4290,6 +4320,16 @@ const articles: Record<string, LearnArticle> = {
           ],
         },
         {
+          heading: 'Why the Reason and Speed of a Yield Rise Matter',
+          content:
+            'The same change in yield can have a different stock-market effect depending on what caused it and how much was already expected.',
+          paragraphs: [
+            'A gradual move that investors anticipated may already be reflected in bond prices, stock valuations, and company financing plans. A sudden, unexpected jump can force investors to reassess discount rates and risk quickly, and can raise uncertainty for borrowers and markets. The speed alone does not determine the outcome, but a surprise can make repricing more abrupt.',
+            'If yields rise because real rates or inflation compensation are moving higher, valuation and financing pressure may dominate, especially for companies whose expected cash flows are far in the future. If yields rise alongside evidence of stronger demand and earnings, improved profit expectations may offset some of that pressure. A supply-driven yield move may affect financing and valuation without carrying the same message about company earnings.',
+            'When reading a headline, compare the 2-year and 10-year moves, check whether inflation expectations or real yields changed, and look for the economic or policy news behind the move. Then ask whether the change was a surprise and whether it changes the outlook for the companies you are researching.',
+          ],
+        },
+        {
           heading: 'Why Stocks Can Rise When Treasury Yields Rise',
           content: 'Consider a situation in which economic data improves.',
           paragraphs: [
@@ -4303,9 +4343,9 @@ const articles: Record<string, LearnArticle> = {
             headers: ['Why yields are rising', 'Possible stock-market implication'],
             rows: [
               ['Stronger economic growth', 'May support earnings expectations'],
-              ['Higher inflation expectations', 'May pressure margins and valuations'],
+              ['Higher inflation expectations', 'May pressure valuations and, depending on pricing power, company margins'],
               ['Expectations of tighter monetary policy', 'May increase borrowing and discount-rate pressure'],
-              ['Increased bond supply or changing demand', 'May raise financing costs and affect valuations'],
+              ['A supply-demand shift in the bond market', 'May raise yields and financing costs without necessarily signaling stronger or weaker earnings'],
             ],
           },
           afterList: [
@@ -4343,15 +4383,17 @@ const articles: Record<string, LearnArticle> = {
             ordered: true,
             items: [
               '**10-year Treasury yield:** A widely followed longer-term benchmark.',
-              '**2-year Treasury yield:** Often watched for clues about near-term monetary policy expectations.',
-              '**Inflation reports:** Help explain changes in inflation expectations.',
+              '**2-year Treasury yield:** A market measure that is often sensitive to near-term policy expectations.',
+              '**Real-yield and inflation measures:** Help distinguish changes in inflation compensation from changes in inflation-adjusted yields.',
               '**Federal Reserve announcements:** Provide information about monetary policy.',
               '**Employment and growth data:** Help investors assess economic conditions.',
               '**Company earnings:** Show whether businesses are managing financing costs and maintaining profitability.',
             ],
           },
-          afterList:
-            'For reliable historical and daily yield information, use the official U.S. Treasury [Daily Treasury Rates page](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_).',
+          afterList: [
+            'For daily rates, use the official [Treasury yield curve](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve). For an investor’s first pass, note which maturities moved, how quickly, what news coincided with the move, and whether the change was expected.',
+            'Then connect the macro move to the company: check floating-rate debt, upcoming refinancing needs, interest expense, cash flow, pricing power, and how much of its valuation depends on distant expected earnings. Compare those findings with the company’s filings, results, and peers; a yield chart alone cannot tell you whether a stock is attractive. See the [beginner’s guide to financial statements](/learn/how-to-read-a-financial-statement-beginner) and [stock-risk research guide](/learn/how-to-analyze-stock-risk) for company-level context.',
+          ],
         },
         {
           heading: 'Combine Macro Data With Stock-Level Research',
@@ -4359,7 +4401,7 @@ const articles: Record<string, LearnArticle> = {
             'Treasury yields explain part of the market environment, but they cannot tell you whether a particular company is financially healthy or attractively valued.',
           paragraphs: [
             'For that, investors need company-specific research.',
-            'Look at earnings, debt, cash flow, valuation, and business conditions. Then compare those fundamentals with [technical indicators](/learn/what-is-technical-analysis), [news sentiment](/learn/what-is-stock-sentiment), and risk.',
+            'Look at earnings, debt, cash flow, valuation, and business conditions. Then compare those fundamentals with [technical indicators](/learn/what-is-technical-analysis), [news sentiment](/learn/what-is-stock-sentiment), and risk. Our [stock research guide](/learn/how-to-analyze-a-stock) explains how to combine these evidence layers.',
             'StockVantex is designed to bring several of these stock-level evidence layers together. Its [Research Brief](/markets/brief) presents technical signals, news sentiment, a 10-day model outlook, and risk information. These readings can help organize research, but they do not replace macroeconomic analysis or company financial statements.',
             'If the technical trend is weak while sentiment remains positive, for example, the disagreement deserves investigation. It may reflect a difference between short-term market behavior and the tone of recent news.',
           ],
@@ -4376,32 +4418,42 @@ const articles: Record<string, LearnArticle> = {
       ],
       keyTakeaways: [],
       limitations:
-        'Disclaimer: This article is for educational and informational purposes only. It is not personalized financial advice or a recommendation to buy or sell securities. Interest rates, bond prices, and stock prices can change, and investors may lose money.',
+        'Disclaimer: This article is for educational and informational purposes only. It is not personalized financial advice or a recommendation to buy or sell securities. Treasury yields are only one input, and their relationship with stock prices is uncertain and can change with economic conditions. Interest rates, bond prices, and stock prices can change, and investors may lose money.',
       faq: [
         {
-          question: 'Do rising Treasury yields always make stocks fall?',
+          question: 'When Treasury yields rise, what happens to stocks?',
           answer:
-            'No. Yields may rise because the economy is improving, which can also support corporate earnings. The reason for the yield increase matters.',
+            'Stocks may face valuation or borrowing-cost pressure, but they do not always fall. If yields rise because growth and earnings expectations are improving, stocks can rise too. The cause, speed, and surprise in the move matter.',
         },
         {
-          question: 'Why do investors watch the 10-year Treasury yield?',
+          question: 'Why do stocks sometimes fall when Treasury yields rise?',
           answer:
-            'It is a widely followed benchmark for longer-term interest rates and is relevant to borrowing costs and stock valuation discussions.',
+            'Higher yields can raise the return investors use to discount future cash flows, making those cash flows worth less today if other assumptions stay the same. Yields can also raise financing costs for companies and make lower-risk bonds more competitive with stocks.',
         },
         {
-          question: 'Are Treasury yields the same as Federal Reserve interest rates?',
+          question: 'Can stocks rise while Treasury yields rise?',
           answer:
-            'No. The Federal Reserve sets a target range for the federal funds rate. Treasury yields are determined by market prices and expectations.',
+            'Yes. Yields may rise when investors expect stronger economic activity, while stronger demand and earnings expectations can support stock prices. This is possible, not guaranteed.',
         },
         {
-          question: 'Why can growth stocks fall when yields rise?',
+          question: 'What causes Treasury yields to rise or fall?',
           answer:
-            'Higher discount rates can reduce the present value of future earnings. Growth stocks can therefore be sensitive to changes in interest-rate expectations.',
+            'Yields respond to bond prices and to changing expectations for inflation, real rates, economic growth, Federal Reserve policy, Treasury supply, and investor demand. These factors can move in different directions.',
         },
         {
-          question: 'Where can I find official Treasury yield data?',
+          question: 'What is the difference between the 2-year and 10-year Treasury yields?',
           answer:
-            'The U.S. Department of the Treasury publishes daily Treasury par yield curve rates on its official website.',
+            'They represent different maturities. The 2-year yield is often more sensitive to near-term policy expectations, while the 10-year reflects a longer horizon and is widely used as a longer-term rate reference. Neither is a direct forecast of stock returns.',
+        },
+        {
+          question: 'What can happen to stocks when Treasury yields fall?',
+          answer:
+            'Lower yields can ease valuation and financing pressure, but they may also fall because investors fear slower growth or weaker earnings. The reason for the decline matters.',
+        },
+        {
+          question: 'Are Treasury yields the same as Federal Reserve policy rates?',
+          answer:
+            'No. The Fed sets a target range for the overnight federal funds rate. Treasury yields are market-determined for different maturities and reflect expectations and other influences.',
         },
       ],
     },
