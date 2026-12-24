@@ -874,41 +874,229 @@ const articles: Record<string, LearnArticle> = {
   },
   'what-is-stock-sentiment': {
     slug: 'what-is-stock-sentiment',
-    title: 'What Is Stock Market Sentiment?',
-    description: 'Stock market sentiment measures the overall attitude of investors toward a stock or the market. Learn how sentiment analysis works and why it matters.',
-    h1: 'What Is Stock Market Sentiment?',
+    title: 'Market Sentiment Analysis: How to Measure Stock Market Sentiment',
+    description: 'Learn what market sentiment analysis is, how investors measure bullish and bearish sentiment, and how sentiment indicators help explain stock market movements.',
+    h1: 'What Is Market Sentiment Analysis in the Stock Market?',
     publishedAt: '2026-02-20',
-    updatedAt: '2026-09-01',
+    updatedAt: '2026-12-24',
     author: 'Haroon Rasheed',
-    readingTime: '7 min',
-    tags: ['sentiment', 'market psychology', 'investor sentiment', 'analysis'],
+    readingTime: '12 min',
+    tags: ['market sentiment analysis', 'investor sentiment', 'sentiment indicators', 'stock analysis'],
     relatedTickers: ['AAPL', 'TSLA', 'NVDA'],
     relatedArticles: ['how-news-sentiment-works', 'what-is-technical-analysis', 'how-to-analyze-stock-risk'],
+    toolLinks: [
+      { href: '/markets/stock/sentiment', label: 'Explore stock-specific news sentiment' },
+      { href: '/markets/stock/technical', label: 'Compare sentiment with technical analysis' },
+      { href: '/markets/brief', label: 'Review a combined stock research brief' },
+    ],
+    resources: [
+      { href: '/learn/how-news-sentiment-works', label: 'How News Sentiment Analysis Works' },
+      { href: '/learn/what-is-stock-volatility', label: 'What Is Stock Volatility?' },
+      { href: '/learn/what-is-technical-analysis', label: 'Technical Analysis Basics' },
+      { href: '/learn/how-to-analyze-stock-risk', label: 'How to Analyze Stock Risk' },
+      { href: '/learn/how-to-analyze-a-stock', label: 'How to Analyze a Stock' },
+    ],
     content: {
-      intro: 'Market sentiment refers to the overall attitude of investors toward a particular stock or the market as a whole. It reflects whether investors are generally bullish (optimistic) or bearish (pessimistic). Sentiment analysis attempts to quantify this attitude using various data sources, including news, social media, and trading patterns.',
+      intro: "Market sentiment analysis evaluates investors' collective attitude, expectations, and positioning toward the stock market or an individual stock. A bullish market is generally associated with optimism and willingness to buy, while a bearish market reflects pessimism and greater demand for protection or selling. Neutral sentiment indicates more balanced or uncertain expectations.",
+      introParagraphs: [
+        "Market sentiment is not the same as a company fact. It describes how participants currently interpret information, prices, news, economic conditions, and future uncertainty. Because expectations change quickly, sentiment can help explain short-term price moves even when a company's longer-term fundamentals have not changed.",
+        'The goal of stock market sentiment analysis is not to find a guaranteed forecast. It is to gather and compare evidence about psychology and market behavior, then examine that evidence alongside price action, technical context, and fundamental or economic information.',
+      ],
       sections: [
         {
-          heading: 'How Sentiment Is Measured',
-          content: 'Sentiment can be measured through multiple approaches. News sentiment analyzes headlines and articles for positive or negative language. Social media sentiment tracks mentions and tone on platforms like Twitter and Reddit. Options market sentiment looks at put/call ratios and implied volatility. Fund flow analysis tracks money entering or leaving a stock.',
+          heading: 'What Is Market Sentiment Analysis?',
+          content: 'Market sentiment analysis is the process of identifying whether investors are broadly optimistic, pessimistic, or uncertain and of explaining how that mood relates to market behavior. It can refer to the entire stock market, a sector, or one stock. Investor sentiment is often used as a related term, but it usually emphasizes the views and actions of market participants rather than the market-wide result of those actions.',
+          subsections: [
+            {
+              heading: 'General market sentiment',
+              content: 'General market sentiment describes the collective outlook for a broad market, such as a large index or the stock market as a whole. It may be influenced by interest-rate expectations, economic data, earnings trends, geopolitical events, and the perceived balance of risk and opportunity.',
+            },
+            {
+              heading: 'Stock-specific investor sentiment',
+              content: 'Sentiment toward an individual stock describes how investors view that company and its likely prospects. Positive news about a company can create optimistic sentiment, but the tone of news, options positioning, and price trend may disagree. Each signal should be interpreted separately rather than assuming they describe the same information.',
+            },
+          ],
+          paragraphs: [
+            'Bullish sentiment means investors generally expect prices or participation to remain favorable. Bearish sentiment means they expect weaker prices or greater downside risk. Neutral sentiment means expectations are divided, uncertain, or not strongly directional.',
+          ],
         },
         {
-          heading: 'Why Sentiment Matters',
-          content: 'Sentiment can influence price movements, especially in the short term. When sentiment is extremely positive, it may indicate excessive optimism (potential contrarian signal). When sentiment is extremely negative, it may indicate excessive pessimism. However, sentiment is just one factor—fundamentals, technicals, and macroeconomic conditions all matter.',
+          heading: 'How Stock Market Sentiment Analysis Works',
+          content: 'Sentiment analysis begins with relevant information and converts observations about opinions, positioning, news, or market behavior into an interpretable view. The method combines several steps: collect information, identify positive or negative expectations, interpret the strength of a signal, and compare it with actual price and volume behavior.',
+          paragraphs: [
+            'Qualitative sentiment analysis uses judgments, surveys, headlines, analyst commentary, or descriptions of market behavior. Quantitative sentiment analysis uses measurements such as survey results, option volumes, volatility levels, market breadth, or automated news scores. Many useful reviews combine both types.',
+          ],
+          list: {
+            ordered: true,
+            items: [
+              'Collect market information from news, surveys, derivatives, price data, and participation measures.',
+              'Identify whether the information shows optimism, pessimism, uncertainty, or no meaningful change.',
+              'Compare the strength and direction of each signal with a consistent timeframe.',
+              'Check whether sentiment agrees with price action, trading volume, technical indicators, and fundamentals.',
+              'Document conflicting readings and avoid turning a single sentiment measure into a conclusion.',
+            ],
+          },
         },
         {
-          heading: 'Sentiment Limitations',
-          content: 'Sentiment analysis has significant limitations. Social media and news sentiment can be noisy and difficult to interpret accurately. Sentiment can remain extreme for extended periods during strong trends. Sentiment data is backward-looking and does not predict future price movements with certainty.',
+          heading: 'Bullish, Bearish, and Neutral Sentiment',
+          content: 'Sentiment labels describe market expectations rather than guaranteed outcomes.',
+          subsections: [
+            {
+              heading: 'Bullish market sentiment',
+              content: 'Bullish sentiment may appear when positive earnings, improving economic data, or strong risk appetite encourage investors to anticipate higher prices. It can be accompanied by rising breadth, higher participation, or increasing willingness to take risk. Bullish conditions can still end or reverse; optimism does not prove that a stock is fairly valued.',
+            },
+            {
+              heading: 'Bearish market sentiment',
+              content: 'Bearish sentiment may develop after disappointing news, tighter financial conditions, falling prices, or rising uncertainty. Investors may reduce exposure or buy protection. Persistent pessimism can also drive prices lower, but extreme bearish sentiment is not automatically a buy signal: fundamentals and the quality of information may continue to deteriorate.',
+            },
+            {
+              heading: 'Neutral sentiment',
+              content: 'Neutral sentiment can mean that investors have no strong directional view or that optimistic and pessimistic evidence is closely balanced. It may occur before an earnings report or major economic announcement. Neutral readings can quickly change and should be checked against nearby price and volume behavior.',
+            },
+          ],
+        },
+        {
+          heading: 'How to Measure Market Sentiment',
+          content: 'There is no single complete sentiment indicator. Investors commonly evaluate several approaches because each captures a different market behavior.',
+          table: {
+            headers: ['Method', 'What it measures', 'Main limitation'],
+            rows: [
+              ['Investor surveys', 'Reported expectations of individual or professional investors.', 'Answers can be slow, self-selected, or different from actual trades.'],
+              ['Options positioning', 'Demand for put or call protection and speculation.', 'Options activity may reflect hedging, not simply a bullish or bearish price view.'],
+              ['Market volatility', 'The market’s expected size of near-term price movement.', 'High volatility may indicate uncertainty rather than a clear direction.'],
+              ['Market breadth', 'Whether many stocks participate in an advance or decline.', 'Breadth can improve or deteriorate while a large index remains concentrated.'],
+              ['News sentiment', 'Positive, negative, or neutral tone in financial coverage.', 'Language models can miss context, sarcasm, or whether news was already priced in.'],
+              ['Trading volume', 'The level of market participation and conviction behind moves.', 'Volume confirms activity but does not reveal every participant’s motive.'],
+            ],
+          },
+          paragraphs: [
+            'A strong market sentiment analysis compares readings across sources. A news model may show positive stock sentiment while market breadth weakens and volatility rises. The disagreement is useful context: it prompts further research rather than producing an automatic buy or sell decision.',
+          ],
+        },
+        {
+          heading: 'Important Market Sentiment Indicators',
+          content: 'The following indicators are commonly used to organize a sentiment review. They should be treated as observations, not self-contained predictions.',
+          subsections: [
+            {
+              heading: 'VIX',
+              content: 'The Cboe Volatility Index, or VIX, reflects the market’s estimate of expected 30-day volatility in U.S. equity options, particularly the S&P 500. It is often interpreted as a fear or stress gauge because rapid increases may coincide with uncertainty or falling risk appetite.',
+              paragraphs: [
+                'A rising VIX generally means expected market fluctuations are increasing. A lower VIX suggests less near-term volatility is being expected, but it does not imply that prices must rise or that losses cannot occur. VIX levels need a trend and market context; the same reading can occur in different economic environments.',
+              ],
+            },
+            {
+              heading: 'Put/Call Ratio',
+              content: 'The put/call ratio compares traded put volume or open interest with call activity. Puts can represent bearish positions or protection, while calls can represent bullish positions or hedges sold against existing exposure.',
+              paragraphs: [
+                'A comparatively high put/call ratio may indicate more defensive positioning, but it can also reflect normal portfolio hedging. A comparatively low ratio may indicate greater call activity, but it does not prove that investors are optimistic or that a rally is sustainable. The contracts, timeframe, and underlying market should be consistent when comparing readings.',
+              ],
+            },
+            {
+              heading: 'Fear and Greed Index',
+              content: 'Composite fear-and-greed measures combine indicators such as market momentum, volatility, breadth, and demand for safe assets. They attempt to summarize whether market conditions are more risk-seeking or risk-averse.',
+              paragraphs: [
+                'The exact components and calculation differ by provider. A composite reading is useful as a compact summary, but it can inherit the weaknesses of every included indicator. It should not replace the underlying components or be interpreted with universal thresholds.',
+              ],
+            },
+            {
+              heading: 'AAII Investor Sentiment Survey',
+              content: 'The American Association of Individual Investors survey asks individual investors whether they expect stock prices to be bullish, bearish, or neutral over a forward period. Its bull-bear spread is a common sentiment measure.',
+              paragraphs: [
+                'The survey reflects the surveyed group, not all investors or professional institutions. Readings can change materially and may describe stated expectations rather than actual portfolio actions. Survey data is therefore a supplement to market data rather than a complete view of investor sentiment.',
+              ],
+            },
+            {
+              heading: 'Advance-Decline Line and Market Breadth',
+              content: 'Market breadth measures participation across stocks. An advance-decline line typically adds daily net advances minus declines to a cumulative series, showing whether a broad set of stocks is participating in market movements.',
+              paragraphs: [
+                'A rising line can support an advance by indicating that gains are distributed across more stocks. A falling line can warn that a market index is relying on relatively few strong stocks or that declines are becoming widespread. Breadth should be compared with the relevant index and timeframe.',
+              ],
+            },
+            {
+              heading: 'News Sentiment',
+              content: 'News sentiment classifies financial coverage as positive, negative, or neutral using language analysis. It can summarize many articles and highlight changes in how a company or the market is being discussed.',
+              paragraphs: [
+                'Automated models can misread nuance or treat a familiar topic as new. The underlying articles, publication timing, and whether expectations were already known are often more informative than a standalone score. [News sentiment analysis](/learn/how-news-sentiment-works) is a separate but closely related research process.',
+              ],
+            },
+          ],
+        },
+        {
+          heading: 'How Market Sentiment Affects Stock Prices',
+          content: 'Market sentiment can influence buying and selling pressure, the urgency of a reaction, and how investors interpret new information. When many participants share an optimistic expectation, demand may increase. When fear rises, some investors may sell or protect positions, which can intensify short-term moves.',
+          paragraphs: [
+            'Sentiment does not replace valuation or intrinsic value. A stock may remain expensive despite poor news if market participants continue to expect future growth, or it may fall despite positive coverage if the news was weaker than investors expected. The relationship is strongest in the short term, where expectations and liquidity can change quickly.',
+            'Longer-term price behavior is still shaped by earnings, cash flow, balance-sheet strength, competitive position, interest rates, and other fundamentals. Sentiment can explain the timing or size of a reaction, but it cannot reliably determine whether a company’s business value has improved.',
+          ],
+        },
+        {
+          heading: 'Hypothetical Market Sentiment Example',
+          content: 'The following hypothetical example shows why sentiment must be interpreted with context.',
+          paragraphs: [
+            'Hypothetical scenario: a company announces positive quarterly news. An automated news system rates recent coverage as strongly positive, but the share price opens lower and remains weak. There are several possible explanations: investors may have already expected better results, the guidance may disappoint despite the headline improvement, broader market weakness may dominate, or large shareholders may sell for reasons unrelated to the news.',
+            'In this example, positive news sentiment describes the tone of coverage; it does not prove that demand for the stock will increase. A reader could then compare the news with earnings details, revisions, technical trend, trading volume, sector sentiment, and company risk. Conflicting signals would encourage a more careful review rather than an immediate conclusion.',
+          ],
+        },
+        {
+          heading: 'Market Sentiment Analysis vs. News Sentiment Analysis',
+          content: 'General market sentiment describes the collective outlook for a broad market or asset category. News sentiment analysis classifies positive, negative, or neutral tone within a set of financial text. News sentiment is one input to broader sentiment analysis, not the entire market view.',
+          paragraphs: [
+            'Stock-specific news sentiment can disagree with overall market sentiment. A company may receive positive coverage during a broad market sell-off, or a market rally may occur while a single company has unfavorable headlines. Combining both levels helps separate company information from wider economic or risk conditions.',
+            'For a detailed explanation of text scoring and natural language processing, use the [guide to how news sentiment works](/learn/how-news-sentiment-works). Avoid using a company news score as the only representation of the complete market.',
+          ],
+        },
+        {
+          heading: 'Limitations of Market Sentiment Analysis',
+          content: 'Sentiment data is imperfect and often contradictory.',
+          list: {
+            items: [
+              'False or misleading signals can occur when a data source measures positioning rather than the motive behind it.',
+              'Emotional reactions may be short-lived, especially around breaking news or earnings announcements.',
+              'Social media and news can contain repetition, bots, rumors, or misinformation.',
+              'Survey, options, and news data may be delayed or incomplete.',
+              'Different indicators can point in opposite directions.',
+              'Extreme readings can persist while a strong trend continues.',
+              'Market manipulation or coordinated behavior can distort apparent sentiment.',
+              'No sentiment reading can reliably predict future prices on its own.',
+            ],
+          },
+        },
+        {
+          heading: 'How Investors Can Use Market Sentiment Analysis',
+          content: 'A practical framework keeps sentiment in perspective and reduces reliance on one indicator.',
+          list: {
+            ordered: true,
+            items: [
+              'Identify the broader market, sector, or stock-level sentiment you are examining.',
+              'Choose relevant sentiment indicators and note their timeframe and source.',
+              'Check price action and [technical context](/learn/what-is-technical-analysis), including trend and market participation.',
+              'For stock-specific decisions, review earnings, valuation, balance-sheet information, and [stock risk](/learn/how-to-analyze-stock-risk).',
+              'Look for conflicting signals between news, breadth, volatility, and positioning.',
+              'Avoid making a decision from a single reading; document assumptions and uncertainty.',
+            ],
+          },
+          afterList: 'StockVantex can help organize several of these evidence layers. A [stock research brief](/markets/brief) brings together technical signals, news sentiment, forecasts, catalysts, and risk information, while the [stock analysis guide](/learn/how-to-analyze-a-stock) explains how to evaluate the complete picture. These tools support research; they do not provide a guarantee or personalized investment recommendation.',
         },
       ],
       keyTakeaways: [
-        'Sentiment measures investor attitude—bullish or bearish.',
-        'It can be measured through news, social media, options activity, and fund flows.',
-        'Extreme sentiment may signal potential reversals, but not reliably.',
-        'Sentiment works best as one layer of analysis alongside technicals and fundamentals.',
+        'Market sentiment analysis evaluates collective optimism, pessimism, or uncertainty.',
+        'General market sentiment differs from stock-specific investor sentiment.',
+        'Useful measures include surveys, options positioning, volatility, breadth, news, and trading volume.',
+        'VIX, put/call ratios, breadth, and composite gauges describe different aspects of sentiment.',
+        'Sentiment can influence short-term prices, but it does not replace fundamentals or guarantee a direction.',
+        'Compare multiple indicators and conflicting signals before drawing a conclusion.',
       ],
-      limitations: 'Sentiment analysis is imprecise and subjective. Automated sentiment tools can misinterpret sarcasm, context, and nuance. Sentiment does not predict future price movements. StockVantex\'s sentiment analysis is one component of a broader analytical framework—not a standalone investment signal.',
+      limitations: 'Market sentiment analysis is an interpretive research method, not a complete prediction system. Data can be delayed, noisy, or contradictory, and the market can remain strongly optimistic or pessimistic longer than expected. Sentiment should be combined with price action, fundamentals, technical context, and risk analysis. This article is educational and does not provide personalized financial advice.',
       faq: [
-        { question: 'Can sentiment predict stock prices?', answer: 'Sentiment can provide clues about market psychology, but it does not reliably predict future prices. Extreme sentiment readings may suggest potential turning points, but markets can remain irrational longer than investors can remain solvent.' },
+        { question: 'What is market sentiment analysis?', answer: 'Market sentiment analysis evaluates whether investors are broadly optimistic, pessimistic, or uncertain and compares those expectations with market behavior. It uses surveys, news, options, volatility, breadth, volume, and other information rather than relying on one fixed formula.' },
+        { question: 'What is stock market sentiment?', answer: 'Stock market sentiment is the collective attitude of investors toward the market or a stock. Bullish sentiment expresses optimism, bearish sentiment expresses pessimism, and neutral sentiment indicates a balanced or uncertain view.' },
+        { question: 'How do you measure stock market sentiment?', answer: 'There is no single measure. Investors may combine survey responses, put/call positioning, VIX levels, market breadth, news tone, trading volume, and price trends. The source and timeframe of each indicator should be considered because they measure different behavior.' },
+        { question: 'What are the main market sentiment indicators?', answer: 'Common indicators include VIX, put/call ratios, composite fear-and-greed measures, the AAII investor survey, advance-decline or breadth data, and automated news sentiment. They provide clues rather than definitive forecasts.' },
+        { question: 'What does bullish sentiment mean?', answer: 'Bullish sentiment means investors generally expect favorable price performance or are willing to take more market risk. It can appear alongside rising prices or breadth, but optimism does not guarantee a positive return.' },
+        { question: 'What does bearish sentiment mean?', answer: 'Bearish sentiment means investors generally expect weaker prices or greater downside risk. It may lead to selling or protection buying, but it does not prove that prices will fall or that every stock is a poor investment.' },
+        { question: 'How does investor sentiment affect stock prices?', answer: 'Investor sentiment can affect demand, selling pressure, and reaction to news, especially over short periods. Those effects operate alongside valuation, fundamentals, liquidity, interest rates, and broader market conditions.' },
+        { question: 'What is the difference between market sentiment and news sentiment?', answer: 'Market sentiment is the broader outlook of participants toward a market or stock. News sentiment specifically measures the positive, negative, or neutral tone of financial coverage and is only one input into broader market sentiment.' },
+        { question: 'Can market sentiment analysis predict stock prices?', answer: 'Market sentiment analysis can help explain or contextualize price movements, but it cannot reliably predict future prices on its own. No sentiment signal should be treated as a guarantee, and it should be compared with other evidence and risks.' },
       ],
     },
   },
