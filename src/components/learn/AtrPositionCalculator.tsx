@@ -1,6 +1,10 @@
 'use client';
 
 import { useState } from 'react';
+import {
+  calculateAtrPosition,
+  type AtrPositionDirection,
+} from '@/lib/atr-position-sizing';
 
 const currency = new Intl.NumberFormat('en-US', {
   style: 'currency',
@@ -16,27 +20,16 @@ export function AtrPositionCalculator() {
   const [entryPrice, setEntryPrice] = useState('100');
   const [atr, setAtr] = useState('2.5');
   const [multiplier, setMultiplier] = useState('1.5');
+  const [direction, setDirection] = useState<AtrPositionDirection>('long');
 
-  const balance = Number(accountBalance);
-  const risk = Number(riskPercent);
-  const entry = Number(entryPrice);
-  const atrValue = Number(atr);
-  const atrMultiplier = Number(multiplier);
-  const inputsValid =
-    [balance, risk, entry, atrValue, atrMultiplier].every(Number.isFinite) &&
-    balance > 0 &&
-    risk > 0 &&
-    risk <= 100 &&
-    entry > 0 &&
-    atrValue > 0 &&
-    atrMultiplier > 0;
-  const stopDistance = atrValue * atrMultiplier;
-  const stopPrice = entry - stopDistance;
-  const riskBudget = balance * (risk / 100);
-  const valid = inputsValid && Number.isFinite(stopDistance) && Number.isFinite(riskBudget) && stopPrice > 0;
-  const maxDollarRisk = valid ? riskBudget : 0;
-  const shares = valid ? Math.floor(maxDollarRisk / stopDistance) : 0;
-  const plannedRisk = shares * stopDistance;
+  const result = calculateAtrPosition({
+    accountBalance: Number(accountBalance),
+    riskPercent: Number(riskPercent),
+    entryPrice: Number(entryPrice),
+    atr: Number(atr),
+    multiplier: Number(multiplier),
+    direction,
+  });
 
   const fields = [
     { id: 'atr-account-balance', label: 'Account balance ($)', value: accountBalance, update: setAccountBalance, step: '100' },
@@ -58,6 +51,30 @@ export function AtrPositionCalculator() {
         Adjust the example inputs to see how stop distance affects a hypothetical whole-share position.
       </p>
 
+      <fieldset className="mt-4">
+        <legend className="mb-2 text-sm font-medium">Position direction</legend>
+        <div className="inline-flex rounded-md border border-input bg-background p-1">
+          {(['long', 'short'] as const).map((option) => (
+            <label
+              key={option}
+              className={`cursor-pointer rounded px-3 py-1.5 text-sm font-medium ${
+                direction === option ? 'bg-primary text-primary-foreground' : 'text-muted-foreground'
+              }`}
+            >
+              <input
+                type="radio"
+                name="atr-position-direction"
+                value={option}
+                checked={direction === option}
+                onChange={() => setDirection(option)}
+                className="sr-only"
+              />
+              {option === 'long' ? 'Long' : 'Short'}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
       <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {fields.map((field) => (
           <div key={field.id}>
@@ -76,27 +93,35 @@ export function AtrPositionCalculator() {
         ))}
       </div>
 
-      {!valid ? (
+      {!result.inputsValid || !result.canCalculate ? (
         <p role="alert" className="mt-4 text-sm text-destructive">
-          Enter positive values for all fields, a risk budget no greater than 100%, and an entry price above the
-          calculated stop.
+          {direction === 'long'
+            ? 'Enter positive values for all fields, a risk budget no greater than 100%, and an entry price above the calculated stop.'
+            : 'Enter positive values for all fields and a risk budget no greater than 100%.'}
         </p>
       ) : (
-        <dl aria-live="polite" className="mt-4 grid gap-3 sm:grid-cols-2">
-          {[
-            ['Stop-loss distance', currency.format(stopDistance)],
-            ['Long stop price', currency.format(stopPrice)],
-            ['Maximum dollar risk', currency.format(maxDollarRisk)],
-            ['Risk per share', currency.format(stopDistance)],
-            ['Maximum whole-share size', sharesFormat.format(shares)],
-            ['Estimated planned risk', currency.format(plannedRisk)],
-          ].map(([label, value]) => (
-            <div key={label} className="rounded-lg border border-border/60 bg-card p-3">
-              <dt className="text-xs text-muted-foreground">{label}</dt>
-              <dd className="mt-1 font-semibold tabular-nums">{value}</dd>
-            </div>
-          ))}
-        </dl>
+        <>
+          {result.insufficientBudget && (
+            <p role="status" className="mt-4 text-sm text-amber-700 dark:text-amber-400">
+              The dollar risk budget cannot support one whole share at this stop distance.
+            </p>
+          )}
+          <dl aria-live="polite" className="mt-4 grid gap-3 sm:grid-cols-2">
+            {[
+              ['Stop-loss distance', currency.format(result.stopDistance)],
+              [`${direction === 'long' ? 'Long' : 'Short'} stop price`, currency.format(result.stopPrice)],
+              ['Maximum dollar risk', currency.format(result.riskBudget)],
+              ['Risk per share', currency.format(result.riskPerShare)],
+              ['Maximum whole-share size', sharesFormat.format(result.wholeShares)],
+              ['Estimated planned risk', currency.format(result.plannedRisk)],
+            ].map(([label, value]) => (
+              <div key={label} className="rounded-lg border border-border/60 bg-card p-3">
+                <dt className="text-xs text-muted-foreground">{label}</dt>
+                <dd className="mt-1 font-semibold tabular-nums">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </>
       )}
       <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
         Educational illustration only. This calculator does not place trades or account for fees, slippage, gaps,

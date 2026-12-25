@@ -14,6 +14,7 @@
     "signal:checks": "node scripts/signal-checks.mjs",
     "home:snapshot:checks": "node scripts/home-snapshot-checks.mjs",
     "seo:regression": "node scripts/seo-regression.mjs",
+    "atr:calculator:checks": "node --experimental-strip-types scripts/atr-calculator-checks.mjs",
     "indexnow:checks": "node --conditions=react-server --experimental-strip-types scripts/indexnow-checks.mjs"
   },
   "dependencies": {

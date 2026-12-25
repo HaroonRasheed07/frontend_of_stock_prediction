@@ -120,7 +120,7 @@ ok('shared WebPage JSON-LD component exists', structuredDataSource.includes('exp
 ok('analysis route emits WebPage JSON-LD', analysisLayout.includes('<WebPageJsonLd'));
 const atrArticleSlug = 'how-to-use-atr-stop-loss-position-sizing';
 ok('ATR guide is registered as a published Learn article', articleSource.includes(`'${atrArticleSlug}':`));
-ok('ATR guide disables FAQPage structured data', articleSource.includes('faqSchema: false') && read('src/app/learn/[slug]/page.tsx').includes('article.faqSchema !== false'));
+ok('ATR guide has an accurate FAQPage structured data gate', articleSource.includes(`'how-to-use-atr-stop-loss-position-sizing':`) && articleSource.includes('faqSchema: true') && read('src/app/learn/[slug]/page.tsx').includes('article.faqSchema !== false'));
 ok('ATR guide adds original visual and calculator components', articleSource.includes("visual: 'volatility'") && articleSource.includes("visual: 'stop-loss'") && articleSource.includes('calculator: true'));
 
 const allowedSymbols = new Set([...allowlistSource.matchAll(/symbol:\s*'([A-Za-z0-9.\-_]+)'/g)].map((m) => m[1].toUpperCase()));
@@ -292,8 +292,8 @@ try {
         const types = structuredData.map((item) => item['@type']);
         const articleData = structuredData.find((item) => item['@type'] === 'Article');
         ok('ATR guide is indexable', !/noindex/i.test(response.text));
-        ok('ATR guide title, description, and canonical match the requested page', response.text.includes('How to Use ATR to Set Stop Loss and Position Size | StockVantex') && response.text.includes('Learn how to use Average True Range (ATR) to calculate stop losses, determine position size, manage stock volatility and build a structured risk-management strategy.') && response.text.includes(`https://stockvantex.com${route}"`));
-        ok('ATR guide emits Article and BreadcrumbList schema only', types.includes('Article') && types.includes('BreadcrumbList') && !types.includes('FAQPage'), types.join(','));
+        ok('ATR guide title, description, and canonical match the requested page', response.text.includes('How to Use ATR for Stop Loss and Position Sizing | StockVantex') && response.text.includes('Calculate ATR stop prices and position size for long or short stock trades.') && response.text.includes(`https://stockvantex.com${route}"`));
+        ok('ATR guide emits Article, BreadcrumbList, and matching FAQPage schema', types.includes('Article') && types.includes('BreadcrumbList') && types.includes('FAQPage'), types.join(','));
         ok('ATR article schema word count meets the 1,800–2,200 target', articleData?.wordCount >= 1800 && articleData?.wordCount <= 2200, String(articleData?.wordCount));
         const sitemapResponse = await get('/sitemap.xml');
         ok('ATR guide appears in generated sitemap', sitemapResponse.status === 200 && sitemapResponse.text.includes(`https://stockvantex.com${route}<`));

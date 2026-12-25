@@ -85,9 +85,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const cover = getArticleCover(article);
   const coverUrl = cover.src.startsWith('http') ? cover.src : `${SITE_URL}${cover.src}`;
+  const absoluteTitle =
+    article.title.toLowerCase().includes(SITE_NAME.toLowerCase())
+      ? article.title
+      : `${article.title} | ${SITE_NAME}`;
 
   return {
-    title: { absolute: `${article.title} | ${SITE_NAME}` },
+    title: { absolute: absoluteTitle },
     description: article.description,
     alternates: { canonical: `${SITE_URL}/learn/${slug}` },
     robots: { index: true, follow: true },
